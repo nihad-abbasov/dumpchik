@@ -684,6 +684,70 @@ body::before {
   opacity: 0.55;
 }
 
+.gallery-stage {
+  width: min(100%, 18rem);
+  margin-inline: auto;
+}
+
+.gallery-print {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fffaf4;
+  box-shadow: 0 22px 40px rgba(42, 20, 16, 0.16);
+}
+
+.gallery-print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  object-fit: cover;
+}
+
+.gallery-shelf {
+  display: flex;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.35rem 0.15rem 0.8rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.gallery-shelf button {
+  flex: none;
+  width: 4.6rem;
+  scroll-snap-align: center;
+  border: 0;
+  border-radius: 3px 8px 8px 3px;
+  background: transparent;
+  padding: 0.2rem;
+  cursor: pointer;
+}
+
+.gallery-shelf img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  object-fit: cover;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 8px 16px rgba(42, 20, 16, 0.12);
+}
+
+.gallery-shelf button[aria-pressed="true"] img {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.gallery-shelf button:focus-visible {
+  outline: none;
+}
+
+.gallery-shelf button:focus-visible img {
+  outline: 2px solid var(--coral-deep);
+  outline-offset: 3px;
+}
+
 .order-step-heading {
   scroll-margin-top: 7.5rem;
 }

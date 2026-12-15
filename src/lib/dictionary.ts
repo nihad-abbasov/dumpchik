@@ -11,6 +11,7 @@ export const LANGS: { id: Lang; label: string; name: string }[] = [
 export type Dictionary = {
   nav: {
     album: string;
+    gallery: string;
     products: string;
     contact: string;
     order: string;
@@ -98,6 +99,14 @@ export type Dictionary = {
     button: string;
     imageAlt: string;
   };
+  galleryPage: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    shelf: string;
+    note: string;
+    cta: string;
+  };
   contactPage: {
     eyebrow: string;
     titleBefore: string;
@@ -142,6 +151,7 @@ export type Dictionary = {
 const az: Dictionary = {
   nav: {
     album: "Albom",
+    gallery: "Nümunələr",
     products: "Məhsullar",
     contact: "Əlaqə",
     order: "Sifariş",
@@ -325,6 +335,14 @@ const az: Dictionary = {
     button: "Sifarişə başla",
     imageAlt: "Mərcan, kəhrəba və fuşya rəngli üç bərk üzlü albom",
   },
+  galleryPage: {
+    eyebrow: "Nümunələr",
+    title: "Rəfdən birini aç.",
+    body: "Bir səfəri seç. Həmin üz irəli gəlir, qalanı rəfdə qalır.",
+    shelf: "Səfərlər",
+    note: "Bunlar nümunə üzlərdir. Sənin albomun sənin şəkillərindən hazırlanacaq.",
+    cta: "Sifarişə başla",
+  },
   contactPage: {
     eyebrow: "Əlaqə",
     titleBefore: "Məktub ",
@@ -371,6 +389,7 @@ const az: Dictionary = {
 const en: Dictionary = {
   nav: {
     album: "Album",
+    gallery: "Samples",
     products: "Products",
     contact: "Contact",
     order: "Order",
@@ -552,6 +571,14 @@ const en: Dictionary = {
     button: "Start an order",
     imageAlt: "Three hardcover albums in coral, amber, and fuchsia",
   },
+  galleryPage: {
+    eyebrow: "Samples",
+    title: "Open one from the shelf.",
+    body: "Pick a trip. That cover comes forward, and the rest stay on the shelf.",
+    shelf: "Trips",
+    note: "These covers are samples. Your album will be made from your own photographs.",
+    cta: "Start an order",
+  },
   contactPage: {
     eyebrow: "Contact",
     titleBefore: "A note is ",
@@ -598,6 +625,7 @@ const en: Dictionary = {
 const ru: Dictionary = {
   nav: {
     album: "Альбом",
+    gallery: "Примеры",
     products: "Альбомы",
     contact: "Связь",
     order: "Заказ",
@@ -778,6 +806,14 @@ const ru: Dictionary = {
     body: "Выберите обложку и название, потом напишите нам. Остальное Dumpchik обсудит с вами.",
     button: "Начать заказ",
     imageAlt: "Три альбома в твёрдой обложке: коралл, янтарь и фуксия",
+  },
+  galleryPage: {
+    eyebrow: "Примеры",
+    title: "Откройте один с полки.",
+    body: "Выберите поездку. Эта обложка выходит вперёд, остальные остаются на полке.",
+    shelf: "Поездки",
+    note: "Это примеры обложек. Ваш альбом соберём из ваших фотографий.",
+    cta: "Начать заказ",
   },
   contactPage: {
     eyebrow: "Связь",

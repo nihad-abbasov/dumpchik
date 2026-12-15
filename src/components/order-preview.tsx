@@ -13,9 +13,14 @@ function lengthBand(value: string) {
   return "short";
 }
 
+function spineUpper(value: string) {
+  const locale = /[əğıöüşçƏĞİÖÜŞÇı]/.test(value) ? "az-AZ" : "en-US";
+  return value.toLocaleUpperCase(locale);
+}
+
 export function OrderPreview({ color, colorName, title, caption }: OrderPreviewProps) {
   const shown = title.trim();
-  const spine = shown.toLocaleUpperCase("az-AZ");
+  const spine = spineUpper(shown);
   const ink = inkForHex(color);
 
   return (

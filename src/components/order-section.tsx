@@ -1,8 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { WhatsAppIcon } from "@/components/icons";
 import { OrderPreview } from "@/components/order-preview";
+import { galleryAlbumById } from "@/lib/gallery";
 import {
   OCCASIONS,
   ORDER_COVERS,
@@ -174,6 +176,7 @@ function detailInputMode(field: OrderField): "text" | "numeric" {
 export function OrderSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pendingHeadingFocus = useRef(false);
+  const albumId = useSearchParams().get("album");
   const [step, setStep] = useState(0);
   const [occasionId, setOccasionId] = useState<OccasionId | null>(null);
   const [details, setDetails] = useState<Record<string, string>>({});
@@ -184,6 +187,19 @@ export function OrderSection() {
   const [phone, setPhone] = useState("");
   const [gift, setGift] = useState(false);
   const [errors, setErrors] = useState<Problems>({});
+
+  useEffect(() => {
+    const fromGallery = galleryAlbumById(albumId);
+    if (!fromGallery) return;
+    setOccasionId("travel");
+    setDetails((current) => ({
+      ...current,
+      place: fromGallery.place,
+      year: fromGallery.year,
+    }));
+    setTitleOverride(null);
+    setStep(1);
+  }, [albumId]);
 
   const occasion = OCCASIONS.find((item) => item.id === occasionId) ?? null;
   const suggestion = occasion ? buildSuggestedTitle(occasion, details) : "";
@@ -423,23 +439,36 @@ export function OrderSection() {
 
               {step === 1 && occasion ? (
                 <>
-                  <div className="grid gap-5">
-                    {occasion.fields.map((field) => (
-                      <TextField
-                        key={field.id}
-                        id={`order-${field.id}`}
-                        label={field.label}
-                        placeholder={field.placeholder}
-                        value={details[field.id] ?? ""}
-                        type={field.input === "number" ? "number" : "text"}
-                        inputMode={detailInputMode(field)}
-                        autoComplete="off"
-                        maxLength={field.input === "number" ? undefined : field.maxLength}
-                        enterKeyHint="next"
-                        error={errors[field.id]}
-                        onChange={(value) => setDetail(field.id, value)}
-                      />
-                    ))}
+                  <div className="flex max-w-lg flex-wrap items-start gap-3">
+                    {occasion.fields.map((field) => {
+                      const short = field.input === "number" || field.numeric;
+                      return (
+                        <div
+                          key={field.id}
+                          className={
+                            short
+                              ? "w-24"
+                              : occasion.fields.length === 1
+                                ? "w-full max-w-xs"
+                                : "min-w-0 flex-1"
+                          }
+                        >
+                          <TextField
+                            id={`order-${field.id}`}
+                            label={field.label}
+                            placeholder={field.placeholder}
+                            value={details[field.id] ?? ""}
+                            type={field.input === "number" ? "number" : "text"}
+                            inputMode={detailInputMode(field)}
+                            autoComplete="off"
+                            maxLength={field.input === "number" ? undefined : field.maxLength}
+                            enterKeyHint="next"
+                            error={errors[field.id]}
+                            onChange={(value) => setDetail(field.id, value)}
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
 
                   <fieldset>
@@ -464,7 +493,7 @@ export function OrderSection() {
                     </p>
                   </fieldset>
 
-                  <div>
+                  <div className="max-w-sm">
                     <TextField
                       id="order-title"
                       label={orderCopy.titleLabel}
@@ -501,36 +530,42 @@ export function OrderSection() {
 
               {step === 2 ? (
                 <>
-                  <TextField
-                    id="order-contact-name"
-                    label={orderCopy.nameLabel}
-                    placeholder={orderCopy.namePlaceholder}
-                    value={contactName}
-                    autoComplete="name"
-                    maxLength={48}
-                    enterKeyHint="next"
-                    error={errors["contact-name"]}
-                    onChange={(value) => {
-                      setContactName(value);
-                      clearError("contact-name");
-                    }}
-                  />
-                  <TextField
-                    id="order-phone"
-                    label={orderCopy.phoneLabel}
-                    placeholder={orderCopy.phonePlaceholder}
-                    value={phone}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    maxLength={20}
-                    enterKeyHint="send"
-                    error={errors.phone}
-                    onChange={(value) => {
-                      setPhone(value);
-                      clearError("phone");
-                    }}
-                  />
+                  <div className="flex max-w-lg flex-wrap items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <TextField
+                        id="order-contact-name"
+                        label={orderCopy.nameLabel}
+                        placeholder={orderCopy.namePlaceholder}
+                        value={contactName}
+                        autoComplete="name"
+                        maxLength={48}
+                        enterKeyHint="next"
+                        error={errors["contact-name"]}
+                        onChange={(value) => {
+                          setContactName(value);
+                          clearError("contact-name");
+                        }}
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <TextField
+                        id="order-phone"
+                        label={orderCopy.phoneLabel}
+                        placeholder={orderCopy.phonePlaceholder}
+                        value={phone}
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        maxLength={20}
+                        enterKeyHint="send"
+                        error={errors.phone}
+                        onChange={(value) => {
+                          setPhone(value);
+                          clearError("phone");
+                        }}
+                      />
+                    </div>
+                  </div>
                   <label className="gift-check" htmlFor="order-gift">
                     <input
                       id="order-gift"
