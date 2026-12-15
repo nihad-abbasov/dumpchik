@@ -7,6 +7,7 @@ import { useId, useState, type MouseEvent } from "react";
 import { AlbumCover } from "@/components/album-cover";
 import { HeroStage } from "@/components/hero-stage";
 import { WhatsAppIcon } from "@/components/icons";
+import { OrderTeaser } from "@/components/order-teaser";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -25,7 +26,7 @@ function Eyebrow({ children }: { children: string }) {
 
 function Hero() {
   const reduced = useReducedMotion();
-  const { dictionary, plainWhatsapp } = usePreferences();
+  const { dictionary } = usePreferences();
   const hero = dictionary.hero;
 
   return (
@@ -67,10 +68,9 @@ function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.body}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={plainWhatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <WhatsAppIcon />
+            <Link href="/order" className="btn btn-primary">
               {hero.primary}
-            </a>
+            </Link>
             <a href="#how" className="btn btn-ghost">
               {hero.secondary}
             </a>
@@ -382,7 +382,7 @@ function Faq() {
 }
 
 function FinalCta() {
-  const { dictionary, plainWhatsapp } = usePreferences();
+  const { dictionary } = usePreferences();
 
   return (
     <section className="px-5 py-16 md:py-24">
@@ -392,10 +392,9 @@ function FinalCta() {
             {dictionary.cta.title}
           </h2>
           <p className="mt-4 max-w-md text-lg text-[#ffe4d6]">{dictionary.cta.body}</p>
-          <a href={plainWhatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8">
-            <WhatsAppIcon />
+          <Link href="/order" className="btn btn-light mt-8">
             {dictionary.cta.button}
-          </a>
+          </Link>
         </div>
         <div className="relative min-h-[260px]">
           <Image
@@ -421,6 +420,7 @@ export function HomePage() {
         <How />
         <Features />
         <Styles />
+        <OrderTeaser />
         <Proof />
         <Faq />
         <FinalCta />

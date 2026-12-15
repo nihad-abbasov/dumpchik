@@ -13,6 +13,7 @@ export type Dictionary = {
     album: string;
     products: string;
     contact: string;
+    order: string;
     cta: string;
     menu: string;
     close: string;
@@ -143,6 +144,7 @@ const az: Dictionary = {
     album: "Albom",
     products: "Məhsullar",
     contact: "Əlaqə",
+    order: "Sifariş",
     cta: "WhatsApp",
     menu: "Menyu",
     close: "Bağla",
@@ -153,7 +155,7 @@ const az: Dictionary = {
     titleAccent: "yanında",
     titleAfter: " qalsın.",
     body: "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Siz örtüyün rəngini və üzündəki başlığı seçirsiniz — albom isə əldə qalır.",
-    primary: "WhatsApp-da yazın",
+    primary: "Sifarişə başla",
     secondary: "Necə hazırlanır",
   },
   placesLabel: "Xaric səfərindən sonra üzə yaza biləcəyiniz adlar",
@@ -313,14 +315,14 @@ const az: Dictionary = {
       },
       {
         q: "Necə sifariş edim?",
-        a: "WhatsApp düyməsinə basın. Örtük və başlıq seçmisinizsə, “Bu albomla yazın” mesajında onlar da gedəcək.",
+        a: "Sifariş səhifəsində formu doldur. “WhatsApp-da göndər” seçdiyin üzü mesaja qoyur. Örtüyü ayrıca seçmisənsə, “Bu albomla yazın” da işləyir.",
       },
     ],
   },
   cta: {
     title: "Bir səfəri rəfə qoyun.",
     body: "Örtüyü və başlığı seçin, sonra bizə yazın. Dumpchik qalanını sizinlə danışır.",
-    button: "WhatsApp-da başlayın",
+    button: "Sifarişə başla",
     imageAlt: "Mərcan, kəhrəba və fuşya rəngli üç bərk üzlü albom",
   },
   contactPage: {
@@ -371,6 +373,7 @@ const en: Dictionary = {
     album: "Album",
     products: "Products",
     contact: "Contact",
+    order: "Order",
     cta: "WhatsApp",
     menu: "Menu",
     close: "Close",
@@ -381,7 +384,7 @@ const en: Dictionary = {
     titleAccent: "with you",
     titleAfter: ".",
     body: "Dumpchik gathers the photos from a trip into a hardcover album you can hold. You choose the cover color and the title on the front.",
-    primary: "Message on WhatsApp",
+    primary: "Start an order",
     secondary: "How it is made",
   },
   placesLabel: "Names you could write on the cover after a trip abroad",
@@ -539,14 +542,14 @@ const en: Dictionary = {
       },
       {
         q: "How do I order?",
-        a: "Press a WhatsApp button. If you have chosen a cover and a title, “Write with this album” sends them in the message.",
+        a: "Fill in the form on the Order page. It opens WhatsApp with your choices. If you picked a cover on its own, “Write with this album” still sends that choice.",
       },
     ],
   },
   cta: {
     title: "Put one trip on a shelf.",
     body: "Choose the cover and the title, then write to us. Dumpchik talks through the rest with you.",
-    button: "Start on WhatsApp",
+    button: "Start an order",
     imageAlt: "Three hardcover albums in coral, amber, and fuchsia",
   },
   contactPage: {
@@ -597,6 +600,7 @@ const ru: Dictionary = {
     album: "Альбом",
     products: "Альбомы",
     contact: "Связь",
+    order: "Заказ",
     cta: "WhatsApp",
     menu: "Меню",
     close: "Закрыть",
@@ -607,7 +611,7 @@ const ru: Dictionary = {
     titleAccent: "останется",
     titleAfter: " с вами.",
     body: "Dumpchik собирает фотографии из путешествия в альбом с твёрдой обложкой. Вы выбираете цвет обложки и название на ней — альбом остаётся в руках.",
-    primary: "Написать в WhatsApp",
+    primary: "Начать заказ",
     secondary: "Как делается",
   },
   placesLabel: "Имена, которые можно написать на обложке после поездки за границу",
@@ -765,14 +769,14 @@ const ru: Dictionary = {
       },
       {
         q: "Как заказать?",
-        a: "Нажмите кнопку WhatsApp. Если выбрали обложку и название, кнопка «Написать с этим альбомом» отправит их в сообщении.",
+        a: "Заполните форму на странице «Заказ». Она откроет WhatsApp с вашим выбором. Если обложку выбрали отдельно, кнопка «Написать с этим альбомом» тоже отправит её.",
       },
     ],
   },
   cta: {
     title: "Поставьте одну поездку на полку.",
     body: "Выберите обложку и название, потом напишите нам. Остальное Dumpchik обсудит с вами.",
-    button: "Начать в WhatsApp",
+    button: "Начать заказ",
     imageAlt: "Три альбома в твёрдой обложке: коралл, янтарь и фуксия",
   },
   contactPage: {

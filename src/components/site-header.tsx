@@ -165,6 +165,7 @@ export function SiteHeader() {
     { href: "/album", label: nav.album },
     { href: "/products", label: nav.products },
     { href: "/contact", label: nav.contact },
+    { href: "/order", label: nav.order },
   ];
 
   return (
