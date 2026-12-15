@@ -10,7 +10,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-line px-5">
-      <div className="mx-auto grid max-w-6xl gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-5xl italic">Dumpchik</p>
           <p className="mt-3 max-w-sm text-muted">{footer.blurb}</p>
@@ -61,13 +61,41 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-coral-deep uppercase">
+            {footer.pages}
+          </p>
+          <ul className="mt-4 space-y-2 text-sm font-semibold">
+            <li>
+              <Link href="/about">{footer.about}</Link>
+            </li>
+            <li>
+              <Link href="/blog">{footer.blog}</Link>
+            </li>
+            <li>
+              <Link href="/gallery">{dictionary.nav.gallery}</Link>
+            </li>
+            <li>
+              <Link href="/order">{dictionary.nav.order}</Link>
+            </li>
+            <li>
+              <Link href="/terms">{footer.terms}</Link>
+            </li>
+            <li>
+              <Link href="/refund">{footer.refund}</Link>
+            </li>
+            <li>
+              <Link href="/privacy">{footer.privacy}</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.18em] text-coral-deep uppercase">
             {footer.placeLabel}
           </p>
           <p className="mt-4 font-display text-4xl italic">{footer.place}</p>
           <p className="mt-3 text-sm text-muted">{footer.note}</p>
         </div>
       </div>
-      <div className="mx-auto max-w-6xl border-t border-line py-4 text-sm text-muted">
+      <div className="mx-auto max-w-6xl border-t border-line py-4 pb-24 text-sm text-muted">
         {footer.rights}
       </div>
     </footer>

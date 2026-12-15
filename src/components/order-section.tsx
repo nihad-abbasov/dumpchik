@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { WhatsAppIcon } from "@/components/icons";
 import { OrderPreview } from "@/components/order-preview";
 import { galleryAlbumById } from "@/lib/gallery";
+import { readOrderDraft, writeOrderDraft } from "@/lib/order-draft";
 import {
   OCCASIONS,
   ORDER_COVERS,
@@ -186,19 +187,33 @@ export function OrderSection() {
   const [contactName, setContactName] = useState("");
   const [phone, setPhone] = useState("");
   const [gift, setGift] = useState(false);
+  const [giftNote, setGiftNote] = useState("");
   const [errors, setErrors] = useState<Problems>({});
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const fromGallery = galleryAlbumById(albumId);
-    if (!fromGallery) return;
-    setOccasionId("travel");
-    setDetails((current) => ({
-      ...current,
-      place: fromGallery.place,
-      year: fromGallery.year,
-    }));
-    setTitleOverride(null);
-    setStep(1);
+    if (fromGallery) {
+      setOccasionId("travel");
+      setDetails({ place: fromGallery.place, year: fromGallery.year });
+      setTitleOverride(null);
+      setStep(1);
+    } else {
+      const draft = readOrderDraft();
+      if (draft) {
+        setStep(draft.step);
+        setOccasionId(draft.occasionId);
+        setDetails(draft.details);
+        setTitleOverride(draft.titleOverride);
+        setCoverId(draft.coverId);
+        setPhotoId(draft.photoId);
+        setContactName(draft.contactName);
+        setPhone(draft.phone);
+        setGift(draft.gift);
+        setGiftNote(draft.giftNote);
+      }
+    }
+    setReady(true);
   }, [albumId]);
 
   const occasion = OCCASIONS.find((item) => item.id === occasionId) ?? null;
@@ -212,6 +227,22 @@ export function OrderSection() {
     pendingHeadingFocus.current = false;
     headingRef.current?.focus();
   }, [step]);
+
+  useEffect(() => {
+    if (!ready) return;
+    writeOrderDraft({
+      step,
+      occasionId,
+      details,
+      titleOverride,
+      coverId,
+      photoId,
+      contactName,
+      phone,
+      gift,
+      giftNote,
+    });
+  }, [ready, step, occasionId, details, titleOverride, coverId, photoId, contactName, phone, gift, giftNote]);
 
   function clearError(key: string) {
     setErrors((current) => {
@@ -332,6 +363,7 @@ export function OrderSection() {
           colorName: cover.name,
           photoCount: photo.label,
           gift: gift ? orderCopy.giftYes : orderCopy.giftNo,
+          giftNote: gift ? giftNote : "",
           name: contactName.trim(),
         }),
       ),
@@ -353,7 +385,8 @@ export function OrderSection() {
         <h1 className="mt-3 max-w-xl font-display text-5xl leading-[0.95] font-medium tracking-[-0.03em] text-balance md:text-6xl">
           {orderCopy.title}
         </h1>
-        <p className="mt-4 max-w-xl text-lg text-muted">{orderCopy.body}</p>
+          <p className="mt-4 max-w-xl text-lg text-muted">{orderCopy.body}</p>
+          <p className="mt-3 text-sm font-semibold">{orderCopy.priceLine}</p>
 
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28">
@@ -525,6 +558,7 @@ export function OrderSection() {
                       clearError("photos");
                     }}
                   />
+                  <p className="-mt-3 text-sm text-muted">{orderCopy.photoHint}</p>
                 </>
               ) : null}
 
@@ -575,6 +609,22 @@ export function OrderSection() {
                     />
                     {orderCopy.giftLabel}
                   </label>
+                  {gift ? (
+                    <div className="max-w-lg">
+                      <label htmlFor="order-gift-note" className="block text-sm font-semibold">
+                        {orderCopy.giftNoteLabel}
+                      </label>
+                      <textarea
+                        id="order-gift-note"
+                        className="field mt-2 min-h-28"
+                        value={giftNote}
+                        maxLength={240}
+                        placeholder={orderCopy.giftNotePlaceholder}
+                        onChange={(event) => setGiftNote(event.target.value)}
+                      />
+                      <p className="mt-2 text-sm text-muted">{orderCopy.giftNoteHint}</p>
+                    </div>
+                  ) : null}
                   <p className="text-sm leading-relaxed text-muted">{orderCopy.photoNote}</p>
                 </>
               ) : null}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { PreferencesProvider } from "@/lib/preferences";
+import { SiteChrome } from "@/components/site-chrome";
 import { LANG_KEY, THEME_KEY } from "@/lib/storage";
 import "./globals.css";
 
@@ -42,7 +43,10 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
-        <PreferencesProvider>{children}</PreferencesProvider>
+        <PreferencesProvider>
+          {children}
+          <SiteChrome />
+        </PreferencesProvider>
       </body>
     </html>
   );

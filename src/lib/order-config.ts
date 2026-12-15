@@ -240,6 +240,11 @@ export const orderCopy = {
   giftYes: "Bəli",
   giftNo: "Xeyr",
   photoNote: "Şəkilləri sifarişi təsdiqlədikdən sonra göndərəcəksən.",
+  photoHint: "Adətən bir alboma 20-dən 60-a qədər şəkil düşür.",
+  priceLine: "Başlanğıc qiymət 40 AZN-dir. Adətən 3–5 gün çəkir.",
+  giftNoteLabel: "Hədiyyə qeydi",
+  giftNotePlaceholder: "Ad günün mübarək",
+  giftNoteHint: "İstəsən albomun içinə qoyacağımız qısa sətir.",
   previewEmpty: "Başlıq",
   wordmark: "Dumpchik",
   errors: {
@@ -284,11 +289,12 @@ export type OrderMessage = {
   colorName: string;
   photoCount: string;
   gift: string;
+  giftNote?: string;
   name: string;
 };
 
 export function buildOrderMessage(input: OrderMessage) {
-  return [
+  const lines = [
     "Salam! Dumpchik-dən albom sifariş etmək istəyirəm.",
     `Məqsəd: ${input.occasion}`,
     `Detallar: ${input.details}`,
@@ -296,6 +302,8 @@ export function buildOrderMessage(input: OrderMessage) {
     `Üz rəngi: ${input.colorName}`,
     `Təxmini şəkil sayı: ${input.photoCount}`,
     `Hədiyyədir: ${input.gift}`,
-    `Ad: ${input.name}`,
-  ].join("\n");
+  ];
+  if (input.giftNote?.trim()) lines.push(`Hədiyyə qeydi: ${input.giftNote.trim()}`);
+  lines.push(`Ad: ${input.name}`);
+  return lines.join("\n");
 }

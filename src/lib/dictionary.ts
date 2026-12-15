@@ -107,6 +107,19 @@ export type Dictionary = {
     note: string;
     cta: string;
   };
+  notFound: {
+    title: string;
+    body: string;
+    home: string;
+    gallery: string;
+    cover: string;
+  };
+  blogPage: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    read: string;
+  };
   contactPage: {
     eyebrow: string;
     titleBefore: string;
@@ -124,6 +137,12 @@ export type Dictionary = {
     contact: string;
     instagram: string;
     whatsapp: string;
+    pages: string;
+    about: string;
+    terms: string;
+    refund: string;
+    privacy: string;
+    blog: string;
     placeLabel: string;
     place: string;
     note: string;
@@ -135,6 +154,7 @@ export type Dictionary = {
     themeToLight: string;
     lang: string;
     home: string;
+    toTop: string;
   };
   whatsapp: {
     plain: string;
@@ -164,7 +184,7 @@ const az: Dictionary = {
     titleBefore: "Səfər bitəndə də ",
     titleAccent: "yanında",
     titleAfter: " qalsın.",
-    body: "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Siz örtüyün rəngini və üzündəki başlığı seçirsiniz — albom isə əldə qalır.",
+    body: "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Örtüyün rəngini siz seçirsiniz, üzə və onurğaya səfərin adını yazırıq. Hazır olanda albom rəfdə durur — qovluqda itib getmir.",
     primary: "Sifarişə başla",
     secondary: "Necə hazırlanır",
   },
@@ -176,22 +196,22 @@ const az: Dictionary = {
     steps: [
       {
         title: "Örtüyü seçin",
-        body: "Bir rəng seçin və albomun üzərinə səfərin adını yazın.",
+        body: "Rəngi, üzdəki başlığı və onurğadakı adı sifariş formasında yığırsınız. Albom seçiminizi orada göstərir.",
       },
       {
         title: "Şəkilləri göndərin",
-        body: "Səyahətdən qalan kadrları WhatsApp-la bizə göndərin.",
+        body: "Sifarişi təsdiqləyəndən sonra kadrları WhatsApp-la göndərirsiniz. Saytda şəkil yükləmə yoxdur.",
       },
       {
         title: "Rəfə qoyun",
-        body: "Albom hazır olanda onu əldə saxlayırsınız.",
+        body: "Adətən 3–5 gün çəkir. Bakıda üç metro stansiyasında əldən veririk, qalanına kuryer gedir.",
       },
     ],
   },
   features: {
     eyebrow: "Albom",
     title: "Rəfdə duran səfər.",
-    body: "Dumpchik klassik bərk üzlü albomdur. İçində sizin səfəriniz qalır. Bu səhifədə iki seçim var: örtüyün rəngi və başlıq.",
+    body: "Dumpchik klassik bərk üzlü albomdur. Səfər içində qalır, üzündə sizin rənginiz və başlığınız durur, onurğada adı oxunur.",
     imageAlt: "Açıq bərk üzlü albom və üzərinə qoyulmuş səfər şəkilləri",
     items: [
       {
@@ -208,7 +228,7 @@ const az: Dictionary = {
       },
       {
         title: "İçində şəkillər",
-        body: "Albom səyahətin fotolarını saxlamaq üçündür.",
+        body: "Adətən bir alboma 20-dən 60-a qədər şəkil düşür. Sayını sifarişdə təxmini seçirsiniz.",
       },
       {
         title: "Hədiyyə də olur",
@@ -254,7 +274,7 @@ const az: Dictionary = {
     titleAccent: "Çox rəng.",
     titleAfter: "",
     body: "Dumpchik klassik bərk üzlü albomdur. Səfərin şəkilləri içində qalır. Siz örtüyün rəngini və başlığı seçirsiniz.",
-    note: "Qiymət saytda yoxdur. Seçdiyiniz üz və başlıq WhatsApp mesajına düşür. Çatdırılma indi Azərbaycan üzrədir.",
+    note: "Başlanğıc qiymət 40 AZN-dir. Seçdiyiniz üz və başlıq WhatsApp mesajına düşür. Bakıda üç metro stansiyasında əldən veririk, qalanına kuryer gedir.",
     lines: {
       coral: "Axşam işığı kimi isti.",
       amber: "Qızıl saatın rəngi.",
@@ -284,8 +304,8 @@ const az: Dictionary = {
     facts: [
       { value: "20", label: "örtük rəngi" },
       { value: "Aa", label: "sizin başlığınız" },
-      { value: "1", label: "bərk üzlü forma" },
-      { value: "AZ", label: "çatdırılma indi" },
+      { value: "40", label: "AZN-dən başlayır" },
+      { value: "3–5", label: "gün çəkir" },
     ],
     quotesTitle: "Nümunə sözlər",
     quotesNote:
@@ -317,21 +337,29 @@ const az: Dictionary = {
       },
       {
         q: "Qiymət niyə görünmür?",
-        a: "Qiyməti hələ saytda göstərmirik. Yazın, albomunuza görə danışaq.",
+        a: "Albom 40 AZN-dən başlayır. Dəqiq məbləğ örtüyə və şəkil sayına görə WhatsApp-da deyilir.",
       },
       {
         q: "Hara çatdırırsınız?",
-        a: "İndi Azərbaycan üzrə.",
+        a: "Bakıda albomu əldən veririk: Elmlər Akademiyası, Gənclik və Xalqlar dostluğu. Azərbaycanın qalan yerlərinə kuryerlə göndəririk.",
       },
       {
         q: "Necə sifariş edim?",
-        a: "Sifariş səhifəsində formu doldur. “WhatsApp-da göndər” seçdiyin üzü mesaja qoyur. Örtüyü ayrıca seçmisənsə, “Bu albomla yazın” da işləyir.",
+        a: "Sifariş səhifəsində formu doldur. “WhatsApp-da göndər” seçdiyin üzü, başlığı və səfəri mesaja qoyur. Örtüyü ayrıca seçmisənsə, “Bu albomla yazın” da işləyir.",
+      },
+      {
+        q: "Geri qaytarmaq olur?",
+        a: "Xeyr. Albom sizin şəkillərinizlə və sizin başlığınızla hazırlanır, ona görə geri almırıq. Şərti Geri qaytarma səhifəsində yazmışıq.",
+      },
+      {
+        q: "Nə qədər çəkir?",
+        a: "Müddət adətən 3–5 gündür. Sifarişi təsdiqləyəndə WhatsApp-da dəqiqləşdiririk.",
       },
     ],
   },
   cta: {
     title: "Bir səfəri rəfə qoyun.",
-    body: "Örtüyü və başlığı seçin, sonra bizə yazın. Dumpchik qalanını sizinlə danışır.",
+    body: "Örtüyü, başlığı və səfərin adını seçin, sonra WhatsApp-da göndərin. Qiyməti və müddəti orada danışırıq.",
     button: "Sifarişə başla",
     imageAlt: "Mərcan, kəhrəba və fuşya rəngli üç bərk üzlü albom",
   },
@@ -343,6 +371,19 @@ const az: Dictionary = {
     note: "Bunlar nümunə üzlərdir. Sənin albomun sənin şəkillərindən hazırlanacaq.",
     cta: "Sifarişə başla",
   },
+  notFound: {
+    title: "Bu səhifə rəfdə yoxdur.",
+    body: "Ünvan qarışıb, ya da bu albom heç yığılmayıb. Evə qayıt, ya da nümunələrə bax.",
+    home: "Ana səhifə",
+    gallery: "Nümunələr",
+    cover: "Yoxdur",
+  },
+  blogPage: {
+    eyebrow: "Bloq",
+    title: "Albom haqqında qısa yazılar.",
+    body: "Şəkil seçimi, çatdırılma və üzə nə yazmaq barədə.",
+    read: "Oxu",
+  },
   contactPage: {
     eyebrow: "Əlaqə",
     titleBefore: "Məktub ",
@@ -352,17 +393,23 @@ const az: Dictionary = {
     mailNote: "Məktub bu ünvana gəlir.",
     instagramNote: "Albomlar və səfər şəkilləri.",
     whatsappNote: "Sifariş üçün ən qısa yol.",
-    bring: "Örtüyün rəngi, üz başlığı və səfərin adı kifayətdir. Qiymət və çatdırılma burada danışılır. Çatdırılma indi Azərbaycan üzrədir.",
+    bring: "Örtüyün rəngi, üz başlığı və səfərin adı kifayətdir. Albom 40 AZN-dən başlayır və adətən 3–5 gün çəkir. Bakıda Elmlər Akademiyası, Gənclik və Xalqlar dostluğu stansiyalarında əldən veririk. Qalan ünvana kuryer gedir.",
     imageAlt: "Dənizə baxan pəncərənin yanında səhər qəhvəsi və səfər şəkilləri",
   },
   footer: {
-    blurb: "Səyahət şəkilləri üçün bərk üzlü albom.",
+    blurb: "Səyahət şəkilləri üçün bərk üzlü albom. Rəngi və başlığı siz seçirsiniz.",
     contact: "Əlaqə",
     instagram: "Instagram",
     whatsapp: "WhatsApp",
+    pages: "Səhifələr",
+    about: "Haqqımızda",
+    terms: "Şərtlər",
+    refund: "Geri qaytarma",
+    privacy: "Məxfilik",
+    blog: "Bloq",
     placeLabel: "Harada",
     place: "Azərbaycan",
-    note: "Qiymət və çatdırılma detallarını WhatsApp-da dəqiqləşdiririk.",
+    note: "Başlanğıc qiymət 40 AZN-dir. Bakıda üç metro stansiyasında əldən veririk, qalanına kuryer gedir.",
     rights: "© 2026 Dumpchik",
   },
   a11y: {
@@ -371,6 +418,7 @@ const az: Dictionary = {
     themeToLight: "İşıqlı mövzu",
     lang: "Dil",
     home: "Dumpchik, yuxarı qayıt",
+    toTop: "Yuxarı qayıt",
   },
   whatsapp: {
     plain: "Salam Dumpchik! Səfər albomu haqqında məlumat almaq istəyirəm.",
@@ -402,7 +450,7 @@ const en: Dictionary = {
     titleBefore: "Let the trip stay ",
     titleAccent: "with you",
     titleAfter: ".",
-    body: "Dumpchik gathers the photos from a trip into a hardcover album you can hold. You choose the cover color and the title on the front.",
+    body: "Dumpchik gathers the photos from a trip into a hardcover album you can hold. You choose the color. We put the trip on the front and on the spine. When it is ready, it stands on a shelf instead of disappearing in a folder.",
     primary: "Start an order",
     secondary: "How it is made",
   },
@@ -414,15 +462,15 @@ const en: Dictionary = {
     steps: [
       {
         title: "Choose the cover",
-        body: "Pick a color and put the name of the trip on the front.",
+        body: "Pick a color and write the trip on the front and the spine. The order form shows the album as you shape it.",
       },
       {
         title: "Send the photos",
-        body: "Share the frames from the journey with us on WhatsApp.",
+        body: "After the order is confirmed, send the frames on WhatsApp. There is no upload on the site.",
       },
       {
         title: "Keep it close",
-        body: "When the album is ready, it stays with you.",
+        body: "It usually takes 3–5 days. In Baku we hand it over at three metro stations. Everywhere else in Azerbaijan, a courier brings it.",
       },
     ],
   },
@@ -492,7 +540,7 @@ const en: Dictionary = {
     titleAccent: "Many colors.",
     titleAfter: "",
     body: "Dumpchik is a classic hardcover album. The photographs from a trip stay inside. You choose the cover color and the title.",
-    note: "There is no price on the site. The cover and title you choose go into the WhatsApp message. Shipping is across Azerbaijan for now.",
+    note: "Albums start at 40 AZN. The cover and title you choose go into the WhatsApp message. In Baku we hand them over at three metro stations. Elsewhere in Azerbaijan, a courier delivers.",
     lines: {
       coral: "Warm, like evening light.",
       amber: "The color of golden hour.",
@@ -522,8 +570,8 @@ const en: Dictionary = {
     facts: [
       { value: "20", label: "cover colors" },
       { value: "Aa", label: "your title" },
-      { value: "1", label: "hardcover form" },
-      { value: "AZ", label: "shipping for now" },
+      { value: "40", label: "AZN to start" },
+      { value: "3–5", label: "days" },
     ],
     quotesTitle: "Sample lines",
     quotesNote:
@@ -553,21 +601,29 @@ const en: Dictionary = {
       },
       {
         q: "Why is there no price?",
-        a: "The price is not on the site yet. Write to us and we will talk about your album.",
+        a: "An album starts at 40 AZN. The exact amount depends on the cover and the number of photographs, and we say it on WhatsApp.",
       },
       {
         q: "Where do you ship?",
-        a: "Across Azerbaijan, for now.",
+        a: "In Baku we hand the album over at three metro stations: Elmlər Akademiyası, Gənclik, and Xalqlar Dostluğu. The rest of Azerbaijan is delivered by courier.",
       },
       {
         q: "How do I order?",
-        a: "Fill in the form on the Order page. It opens WhatsApp with your choices. If you picked a cover on its own, “Write with this album” still sends that choice.",
+        a: "Fill in the form on the Order page. It opens WhatsApp with the cover, title, and trip you chose. If you picked a cover on its own, “Write with this album” still sends that choice.",
+      },
+      {
+        q: "Can I return an album?",
+        a: "No. The album is made from your photographs and your title, so we do not take it back. The Refund page explains this.",
+      },
+      {
+        q: "How long does it take?",
+        a: "It usually takes 3–5 days. We confirm the timing on WhatsApp when the order is set.",
       },
     ],
   },
   cta: {
     title: "Put one trip on a shelf.",
-    body: "Choose the cover and the title, then write to us. Dumpchik talks through the rest with you.",
+    body: "Choose the cover, the title, and the name of the trip, then send them on WhatsApp. Price and timing are settled there.",
     button: "Start an order",
     imageAlt: "Three hardcover albums in coral, amber, and fuchsia",
   },
@@ -578,6 +634,19 @@ const en: Dictionary = {
     shelf: "Trips",
     note: "These covers are samples. Your album will be made from your own photographs.",
     cta: "Start an order",
+  },
+  notFound: {
+    title: "This page is not on the shelf.",
+    body: "The address is wrong, or this album was never made. Go home, or look at the samples.",
+    home: "Home",
+    gallery: "Samples",
+    cover: "Missing",
+  },
+  blogPage: {
+    eyebrow: "Blog",
+    title: "Short notes about the album.",
+    body: "Choosing photographs, delivery, and what to write on the cover.",
+    read: "Read",
   },
   contactPage: {
     eyebrow: "Contact",
@@ -592,10 +661,16 @@ const en: Dictionary = {
     imageAlt: "Morning coffee and travel photographs on a table by a window facing the sea",
   },
   footer: {
-    blurb: "A hardcover album for travel photographs.",
+    blurb: "A hardcover album for travel photographs. You choose the color and the title.",
     contact: "Contact",
     instagram: "Instagram",
     whatsapp: "WhatsApp",
+    pages: "Pages",
+    about: "About",
+    terms: "Terms",
+    refund: "Refunds",
+    privacy: "Privacy",
+    blog: "Blog",
     placeLabel: "Where",
     place: "Azerbaijan",
     note: "Price and shipping details are settled on WhatsApp.",
@@ -607,6 +682,7 @@ const en: Dictionary = {
     themeToLight: "Light theme",
     lang: "Language",
     home: "Dumpchik, back to top",
+    toTop: "Back to top",
   },
   whatsapp: {
     plain: "Hi Dumpchik! I would like to know more about a travel album.",
@@ -638,7 +714,7 @@ const ru: Dictionary = {
     titleBefore: "Пусть поездка ",
     titleAccent: "останется",
     titleAfter: " с вами.",
-    body: "Dumpchik собирает фотографии из путешествия в альбом с твёрдой обложкой. Вы выбираете цвет обложки и название на ней — альбом остаётся в руках.",
+    body: "Dumpchik собирает фотографии из путешествия в альбом с твёрдой обложкой. Вы выбираете цвет. На лицо и корешок мы ставим имя поездки. Готовый альбом стоит на полке и не теряется в папке.",
     primary: "Начать заказ",
     secondary: "Как делается",
   },
@@ -650,15 +726,15 @@ const ru: Dictionary = {
     steps: [
       {
         title: "Выберите обложку",
-        body: "Выберите цвет и напишите на альбоме имя поездки.",
+        body: "Выберите цвет и напишите поездку на лице и на корешке. Форма заказа показывает альбом таким, каким вы его собрали.",
       },
       {
         title: "Пришлите фотографии",
-        body: "Отправьте кадры из путешествия нам в WhatsApp.",
+        body: "После подтверждения заказа пришлите кадры в WhatsApp. На сайте загрузки нет.",
       },
       {
         title: "Поставьте на полку",
-        body: "Когда альбом готов, он остаётся у вас.",
+        body: "Обычно это 3–5 дней. В Баку отдаём на трёх станциях метро. По остальному Азербайджану везёт курьер.",
       },
     ],
   },
@@ -728,7 +804,7 @@ const ru: Dictionary = {
     titleAccent: "Много цветов.",
     titleAfter: "",
     body: "Dumpchik — классический альбом в твёрдой обложке. Снимки из поездки остаются внутри. Вы выбираете цвет обложки и название.",
-    note: "Цены на сайте нет. Выбранная обложка и название уходят в сообщение WhatsApp. Пока отправляем по Азербайджану.",
+    note: "Альбом начинается от 40 AZN. Выбранная обложка и название уходят в сообщение WhatsApp. В Баку отдаём на трёх станциях метро, по остальной стране везёт курьер.",
     lines: {
       coral: "Тёплый, как вечерний свет.",
       amber: "Цвет золотого часа.",
@@ -758,8 +834,8 @@ const ru: Dictionary = {
     facts: [
       { value: "20", label: "цветов обложки" },
       { value: "Aa", label: "ваше название" },
-      { value: "1", label: "твёрдая форма" },
-      { value: "AZ", label: "доставка сейчас" },
+      { value: "40", label: "AZN и выше" },
+      { value: "3–5", label: "дней" },
     ],
     quotesTitle: "Примеры фраз",
     quotesNote:
@@ -789,15 +865,23 @@ const ru: Dictionary = {
       },
       {
         q: "Почему нет цены?",
-        a: "Цены на сайте пока нет. Напишите, и мы поговорим о вашем альбоме.",
+        a: "Альбом начинается от 40 AZN. Точную сумму, по обложке и числу снимков, называем в WhatsApp.",
       },
       {
         q: "Куда доставляете?",
-        a: "Пока по Азербайджану.",
+        a: "В Баку отдаём альбом на трёх станциях метро: Elmlər Akademiyası, Gənclik и Xalqlar Dostluğu. По остальному Азербайджану везёт курьер.",
       },
       {
         q: "Как заказать?",
-        a: "Заполните форму на странице «Заказ». Она откроет WhatsApp с вашим выбором. Если обложку выбрали отдельно, кнопка «Написать с этим альбомом» тоже отправит её.",
+        a: "Заполните форму на странице «Заказ». Она откроет WhatsApp с обложкой, названием и поездкой. Если обложку выбрали отдельно, кнопка «Написать с этим альбомом» тоже отправит её.",
+      },
+      {
+        q: "Можно вернуть альбом?",
+        a: "Нет. Альбом делается из ваших фотографий и с вашим названием, поэтому назад мы его не берём. Это написано на странице возврата.",
+      },
+      {
+        q: "Сколько времени занимает?",
+        a: "Обычно это 3–5 дней. Срок подтверждаем в WhatsApp, когда заказ собран.",
       },
     ],
   },
@@ -815,6 +899,19 @@ const ru: Dictionary = {
     note: "Это примеры обложек. Ваш альбом соберём из ваших фотографий.",
     cta: "Начать заказ",
   },
+  notFound: {
+    title: "Этой страницы нет на полке.",
+    body: "Адрес неверный, или этот альбом так и не собрали. Вернитесь домой или посмотрите примеры.",
+    home: "На главную",
+    gallery: "Примеры",
+    cover: "Нет",
+  },
+  blogPage: {
+    eyebrow: "Блог",
+    title: "Короткие заметки об альбоме.",
+    body: "Как выбрать снимки, как идёт доставка и что писать на обложке.",
+    read: "Читать",
+  },
   contactPage: {
     eyebrow: "Связь",
     titleBefore: "Письмо — ",
@@ -828,10 +925,16 @@ const ru: Dictionary = {
     imageAlt: "Утренний кофе и фотографии из поездки на столе у окна к морю",
   },
   footer: {
-    blurb: "Альбом в твёрдой обложке для фотографий из путешествий.",
+    blurb: "Альбом в твёрдой обложке для фотографий из путешествий. Цвет и название выбираете вы.",
     contact: "Связь",
     instagram: "Instagram",
     whatsapp: "WhatsApp",
+    pages: "Страницы",
+    about: "О нас",
+    terms: "Условия",
+    refund: "Возврат",
+    privacy: "Конфиденциальность",
+    blog: "Блог",
     placeLabel: "Где",
     place: "Азербайджан",
     note: "Цену и доставку уточняем в WhatsApp.",
@@ -843,6 +946,7 @@ const ru: Dictionary = {
     themeToLight: "Светлая тема",
     lang: "Язык",
     home: "Dumpchik, наверх",
+    toTop: "Наверх",
   },
   whatsapp: {
     plain:
