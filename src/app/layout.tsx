@@ -22,7 +22,7 @@ const sans = Manrope({
 const themeBoot = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("${LANG_KEY}");if(l==="az"||l==="en"||l==="ru")document.documentElement.lang=l;}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: "Dumpchik — səfər şəkilləri üçün albom",
+  title: "Dumpchik — səyahət şəkilləri üçün albom",
   description:
     "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Örtüyün rəngini və başlığı siz seçirsiniz.",
 };

@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
     "/album",
-    "/products",
     "/gallery",
     "/order",
     "/contact",

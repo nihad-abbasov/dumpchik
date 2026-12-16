@@ -4,7 +4,7 @@ import { AlbumPage } from "@/components/album-page";
 export const metadata: Metadata = {
   title: "Albom — Dumpchik",
   description:
-    "Örtüyün rəngini, üzdəki başlığı, beldəki səfər adını və başlığın altındakı şəkli seçin.",
+    "Örtüyün rəngini, üzdəki başlığı, beldəki səyahətin adını və başlığın altındakı şəkli seçin.",
 };
 
 export default function Page() {

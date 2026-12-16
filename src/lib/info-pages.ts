@@ -12,13 +12,13 @@ export type InfoCopy = {
 const az: Record<InfoKind, InfoCopy> = {
   about: {
     eyebrow: "Haqqımızda",
-    title: "Səfəri rəfə qoyuruq.",
+    title: "Səyahəti rəfə qoyuruq.",
     lede: "Dumpchik səyahət şəkilləri üçün bərk üzlü albomdur. Telefon qovluğunda itib gedən kadrları bir əşyaya yığırıq — rəfdə duran, əldə açılan alboma.",
     sections: [
       {
         heading: "Nə edirik",
         paragraphs: [
-          "Siz örtüyün rəngini və başlığı seçirsiniz. Üzə səfərin adını yazırıq, onurğada da eyni ad qalır. İçində sizin fotolarınız durur.",
+          "Siz örtüyün rəngini və başlığı seçirsiniz. Üzə səyahətin adını yazırıq, onurğada da eyni ad qalır. İçində sizin fotolarınız durur.",
           "İyirmi örtük rəngi var. Ölçü və səhifə düzümü saytda seçilmir — onu albomunuza görə WhatsApp-da danışırıq.",
         ],
       },
@@ -99,7 +99,7 @@ const az: Record<InfoKind, InfoCopy> = {
       {
         heading: "Nə gəlir",
         paragraphs: [
-          "Formada ad və WhatsApp nömrəsi yazırsınız. Mesaj açılınca söhbətə örtük, başlıq və səfər də düşür. Şəkillər sonra, təsdiqdən sonra gəlir.",
+          "Formada ad və WhatsApp nömrəsi yazırsınız. Mesaj açılınca söhbətə örtük, başlıq və səyahətin adı da düşür. Şəkillər sonra, təsdiqdən sonra gəlir.",
           "Bu məlumatı reklam üçün satmırıq və başqa xidmətə vermirik.",
         ],
       },

@@ -1,5 +1,3 @@
-import type { CoverId } from "@/lib/covers";
-
 export type Lang = "az" | "en" | "ru";
 
 export const LANGS: { id: Lang; label: string; name: string }[] = [
@@ -12,7 +10,6 @@ export type Dictionary = {
   nav: {
     album: string;
     gallery: string;
-    products: string;
     contact: string;
     order: string;
     cta: string;
@@ -69,15 +66,6 @@ export type Dictionary = {
     imageRemove: string;
     imageHint: string;
     imageError: string;
-  };
-  products: {
-    eyebrow: string;
-    titleBefore: string;
-    titleAccent: string;
-    titleAfter: string;
-    body: string;
-    note: string;
-    lines: Record<CoverId, string>;
   };
   proof: {
     eyebrow: string;
@@ -172,7 +160,6 @@ const az: Dictionary = {
   nav: {
     album: "Albom",
     gallery: "Nümunələr",
-    products: "Məhsullar",
     contact: "Əlaqə",
     order: "Sifariş",
     cta: "WhatsApp",
@@ -181,14 +168,14 @@ const az: Dictionary = {
   },
   hero: {
     eyebrow: "Səyahət şəkilləri üçün albom",
-    titleBefore: "Səfər bitəndə də ",
+    titleBefore: "Səyahət bitəndə də ",
     titleAccent: "yanında",
     titleAfter: " qalsın.",
-    body: "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Örtüyün rəngini siz seçirsiniz, üzə və onurğaya səfərin adını yazırıq. Hazır olanda albom rəfdə durur — qovluqda itib getmir.",
+    body: "Dumpchik səyahət şəkillərinizi bərk üzlü alboma yığır. Örtüyün rəngini siz seçirsiniz, üzə və onurğaya səyahətin adını yazırıq. Hazır olanda albom rəfdə durur — qovluqda itib getmir.",
     primary: "Sifarişə başla",
     secondary: "Necə hazırlanır",
   },
-  placesLabel: "Xaric səfərindən sonra üzə yaza biləcəyiniz adlar",
+  placesLabel: "Xaric səyahətindən sonra üzə yaza biləcəyiniz adlar",
   places: ["Avropa", "Çin", "Asiya", "İtaliya", "Yaponiya", "Paris", "İstanbul", "Misir"],
   how: {
     eyebrow: "Necə hazırlanır",
@@ -210,9 +197,9 @@ const az: Dictionary = {
   },
   features: {
     eyebrow: "Albom",
-    title: "Rəfdə duran səfər.",
-    body: "Dumpchik klassik bərk üzlü albomdur. Səfər içində qalır, üzündə sizin rənginiz və başlığınız durur, onurğada adı oxunur.",
-    imageAlt: "Açıq bərk üzlü albom və üzərinə qoyulmuş səfər şəkilləri",
+    title: "Rəfdə duran səyahət.",
+    body: "Dumpchik klassik bərk üzlü albomdur. Səyahət içində qalır, üzündə sizin rənginiz və başlığınız durur, onurğada adı oxunur.",
+    imageAlt: "Açıq bərk üzlü albom və üzərinə qoyulmuş səyahət şəkilləri",
     items: [
       {
         title: "Bərk üz",
@@ -224,7 +211,7 @@ const az: Dictionary = {
       },
       {
         title: "Sizin başlığınız",
-        body: "Üzə səfərin adını yazırıq. Bir şəhər, bir il, ya da bir adam.",
+        body: "Üzə səyahətin adını yazırıq. Bir şəhər, bir il, ya da bir adam.",
       },
       {
         title: "İçində şəkillər",
@@ -232,7 +219,7 @@ const az: Dictionary = {
       },
       {
         title: "Hədiyyə də olur",
-        body: "Öz səfəriniz üçün, ya da birinə vermək üçün.",
+        body: "Öz səyahətiniz üçün, ya da birinə vermək üçün.",
       },
       {
         title: "Azərbaycan",
@@ -258,45 +245,15 @@ const az: Dictionary = {
     titleBefore: "Üzü, onurğası ",
     titleAccent: "və şəkli",
     titleAfter: " sizindir.",
-    body: "Rəngi seçin. Üzə başlığı yazın. Belə səfərin adını qoyun. Başlığın altına səfərdən bir şəkil qoyun.",
+    body: "Rəngi seçin. Üzə başlığı yazın. Belə səyahətin adını qoyun. Başlığın altına səyahətdən bir şəkil qoyun.",
     spineLabel: "Onurğa",
     spinePlaceholder: "Amsterdam",
     imageLabel: "Üz şəkli",
     imageButton: "Şəkil seçin",
     imageChange: "Şəkli dəyişin",
     imageRemove: "Sil",
-    imageHint: "Şəkil başlığın altında durur. Səfərinizdən bir kadr seçin.",
+    imageHint: "Şəkil başlığın altında durur. Səyahətinizdən bir kadr seçin.",
     imageError: "Bu fayl açılmadı. Başqa şəkil seçin.",
-  },
-  products: {
-    eyebrow: "Məhsullar",
-    titleBefore: "Bir albom. ",
-    titleAccent: "Çox rəng.",
-    titleAfter: "",
-    body: "Dumpchik klassik bərk üzlü albomdur. Səfərin şəkilləri içində qalır. Siz örtüyün rəngini və başlığı seçirsiniz.",
-    note: "Başlanğıc qiymət 40 AZN-dir. Seçdiyiniz üz və başlıq WhatsApp mesajına düşür. Bakıda üç metro stansiyasında əldən veririk, qalanına kuryer gedir.",
-    lines: {
-      coral: "Axşam işığı kimi isti.",
-      amber: "Qızıl saatın rəngi.",
-      peach: "Yumşaqdır, hədiyyə üçün də.",
-      terracotta: "Torpaq və gün batımı.",
-      fuchsia: "Bazar axşamı, bir gül.",
-      rose: "Yumşaq çəhrayı, açıq bir üz.",
-      pomegranate: "Dərin qırmızı. Başlıq açıq durur.",
-      sky: "Açıq göy, səhər işığı.",
-      azure: "Təmiz mavi.",
-      sea: "Dənizin dərin rəngi.",
-      cobalt: "Dolu göy.",
-      navy: "Gecə göyü. Başlıq açıq durur.",
-      forest: "Sıx meşə.",
-      emerald: "Dərin yaşıl.",
-      sand: "İsti qum.",
-      gold: "Qızıl saatdan bir az sonra.",
-      lilac: "Açıq yasəmən.",
-      plum: "Tünd meyvə rəngi.",
-      cream: "Sakit, demək olar ki, kağız.",
-      night: "Ən tünd üz. Başlıq işıq saçır.",
-    },
   },
   proof: {
     eyebrow: "Qısa",
@@ -312,7 +269,7 @@ const az: Dictionary = {
       "Bunlar real müştəri rəyi deyil. Albomdan necə danışa biləcəyimizi göstərən nümunələrdir.",
     quoteMark: "Nümunə",
     quotes: [
-      { text: "Səfərdən sonra telefonu qarışdırmadım. Albomu açdım." },
+      { text: "Səyahətdən sonra telefonu qarışdırmadım. Albomu açdım." },
       {
         text: "Anama hədiyyə idi. Rəngi o seçdi, başlığı mən yazdım.",
       },
@@ -329,11 +286,11 @@ const az: Dictionary = {
       },
       {
         q: "Nəyi seçə bilərəm?",
-        a: "Örtüyün rəngini, üzdəki başlığı, beldəki səfər adını və başlığın altındakı şəkli. Ölçü və səhifə düzümü bu saytda yoxdur.",
+        a: "Örtüyün rəngini, üzdəki başlığı, beldəki səyahətin adını və başlığın altındakı şəkli. Ölçü və səhifə düzümü bu saytda yoxdur.",
       },
       {
         q: "Şəkillər içində necə durur?",
-        a: "Albom sizin səfər fotolarınız üçündür. Neçə şəkil sığacağı və içinin düzümü barədə WhatsApp-da danışırıq.",
+        a: "Albom sizin səyahət fotolarınız üçündür. Neçə şəkil sığacağı və içinin düzümü barədə WhatsApp-da danışırıq.",
       },
       {
         q: "Qiymət niyə görünmür?",
@@ -345,7 +302,7 @@ const az: Dictionary = {
       },
       {
         q: "Necə sifariş edim?",
-        a: "Sifariş səhifəsində formu doldur. “WhatsApp-da göndər” seçdiyin üzü, başlığı və səfəri mesaja qoyur. Örtüyü ayrıca seçmisənsə, “Bu albomla yazın” da işləyir.",
+        a: "Sifariş səhifəsində formu doldur. “WhatsApp-da göndər” seçdiyin üzü, başlığı və səyahətin adını mesaja qoyur. Örtüyü ayrıca seçmisənsə, “Bu albomla yazın” da işləyir.",
       },
       {
         q: "Geri qaytarmaq olur?",
@@ -358,16 +315,16 @@ const az: Dictionary = {
     ],
   },
   cta: {
-    title: "Bir səfəri rəfə qoyun.",
-    body: "Örtüyü, başlığı və səfərin adını seçin, sonra WhatsApp-da göndərin. Qiyməti və müddəti orada danışırıq.",
+    title: "Bir səyahəti rəfə qoyun.",
+    body: "Örtüyü, başlığı və səyahətin adını seçin, sonra WhatsApp-da göndərin. Qiyməti və müddəti orada danışırıq.",
     button: "Sifarişə başla",
     imageAlt: "Mərcan, kəhrəba və fuşya rəngli üç bərk üzlü albom",
   },
   galleryPage: {
     eyebrow: "Nümunələr",
     title: "Rəfdən birini aç.",
-    body: "Bir səfəri seç. Həmin üz irəli gəlir, qalanı rəfdə qalır.",
-    shelf: "Səfərlər",
+    body: "Bir səyahəti seç. Həmin üz irəli gəlir, qalanı rəfdə qalır.",
+    shelf: "Səyahətlər",
     note: "Bunlar nümunə üzlərdir. Sənin albomun sənin şəkillərindən hazırlanacaq.",
     cta: "Sifarişə başla",
   },
@@ -389,12 +346,12 @@ const az: Dictionary = {
     titleBefore: "Məktub ",
     titleAccent: "albomun",
     titleAfter: " başlanğıcıdır.",
-    body: "Hansı yolla yazsanız, eyni söhbət başlayır. Örtüyü, başlığı və səfəri bir neçə cümlə ilə göndərin.",
+    body: "Hansı yolla yazsanız, eyni söhbət başlayır. Örtüyü, başlığı və səyahətin adını bir neçə cümlə ilə göndərin.",
     mailNote: "Məktub bu ünvana gəlir.",
-    instagramNote: "Albomlar və səfər şəkilləri.",
+    instagramNote: "Albomlar və səyahət şəkilləri.",
     whatsappNote: "Sifariş üçün ən qısa yol.",
-    bring: "Örtüyün rəngi, üz başlığı və səfərin adı kifayətdir. Albom 40 AZN-dən başlayır və adətən 3–5 gün çəkir. Bakıda Elmlər Akademiyası, Gənclik və Xalqlar dostluğu stansiyalarında əldən veririk. Qalan ünvana kuryer gedir.",
-    imageAlt: "Dənizə baxan pəncərənin yanında səhər qəhvəsi və səfər şəkilləri",
+    bring: "Örtüyün rəngi, üz başlığı və səyahətin adı kifayətdir. Albom 40 AZN-dən başlayır və adətən 3–5 gün çəkir. Bakıda Elmlər Akademiyası, Gənclik və Xalqlar dostluğu stansiyalarında əldən veririk. Qalan ünvana kuryer gedir.",
+    imageAlt: "Dənizə baxan pəncərənin yanında səhər qəhvəsi və səyahət şəkilləri",
   },
   footer: {
     blurb: "Səyahət şəkilləri üçün bərk üzlü albom. Rəngi və başlığı siz seçirsiniz.",
@@ -421,11 +378,11 @@ const az: Dictionary = {
     toTop: "Yuxarı qayıt",
   },
   whatsapp: {
-    plain: "Salam Dumpchik! Səfər albomu haqqında məlumat almaq istəyirəm.",
+    plain: "Salam Dumpchik! Səyahət albomu haqqında məlumat almaq istəyirəm.",
     withTitle:
-      "Salam Dumpchik! Səfər albomu istəyirəm.\nÖrtük: {cover}\nBaşlıq: {title}",
+      "Salam Dumpchik! Səyahət albomu istəyirəm.\nÖrtük: {cover}\nBaşlıq: {title}",
     noTitle:
-      "Salam Dumpchik! Səfər albomu istəyirəm.\nÖrtük: {cover}\nBaşlıq hələ yoxdur.",
+      "Salam Dumpchik! Səyahət albomu istəyirəm.\nÖrtük: {cover}\nBaşlıq hələ yoxdur.",
     spineLine: "Onurğa: {spine}",
     photoLine: "Üz şəkli: {photo}",
     spineMissing: "hələ yoxdur",
@@ -438,7 +395,6 @@ const en: Dictionary = {
   nav: {
     album: "Album",
     gallery: "Samples",
-    products: "Products",
     contact: "Contact",
     order: "Order",
     cta: "WhatsApp",
@@ -533,36 +489,6 @@ const en: Dictionary = {
     imageRemove: "Remove",
     imageHint: "The photograph sits under the title. Choose a frame from your trip.",
     imageError: "This file did not open. Choose another photograph.",
-  },
-  products: {
-    eyebrow: "Products",
-    titleBefore: "One album. ",
-    titleAccent: "Many colors.",
-    titleAfter: "",
-    body: "Dumpchik is a classic hardcover album. The photographs from a trip stay inside. You choose the cover color and the title.",
-    note: "Albums start at 40 AZN. The cover and title you choose go into the WhatsApp message. In Baku we hand them over at three metro stations. Elsewhere in Azerbaijan, a courier delivers.",
-    lines: {
-      coral: "Warm, like evening light.",
-      amber: "The color of golden hour.",
-      peach: "Soft enough to give as a gift.",
-      terracotta: "Earth and sunset.",
-      fuchsia: "An evening market, one flower.",
-      rose: "A soft pink, an open face.",
-      pomegranate: "A deep red. The title sits in a light color.",
-      sky: "A light blue, morning light.",
-      azure: "A clear blue.",
-      sea: "The deep color of the sea.",
-      cobalt: "A full blue.",
-      navy: "Night blue. The title sits light.",
-      forest: "A dense forest.",
-      emerald: "A deep green.",
-      sand: "Warm sand.",
-      gold: "A step past golden hour.",
-      lilac: "A pale lilac.",
-      plum: "A dark fruit color.",
-      cream: "Quiet, almost paper.",
-      night: "The darkest face. The title reads bright.",
-    },
   },
   proof: {
     eyebrow: "In short",
@@ -702,7 +628,6 @@ const ru: Dictionary = {
   nav: {
     album: "Альбом",
     gallery: "Примеры",
-    products: "Альбомы",
     contact: "Связь",
     order: "Заказ",
     cta: "WhatsApp",
@@ -797,36 +722,6 @@ const ru: Dictionary = {
     imageRemove: "Убрать",
     imageHint: "Снимок стоит под названием. Выберите кадр из поездки.",
     imageError: "Файл не открылся. Выберите другой снимок.",
-  },
-  products: {
-    eyebrow: "Альбомы",
-    titleBefore: "Один альбом. ",
-    titleAccent: "Много цветов.",
-    titleAfter: "",
-    body: "Dumpchik — классический альбом в твёрдой обложке. Снимки из поездки остаются внутри. Вы выбираете цвет обложки и название.",
-    note: "Альбом начинается от 40 AZN. Выбранная обложка и название уходят в сообщение WhatsApp. В Баку отдаём на трёх станциях метро, по остальной стране везёт курьер.",
-    lines: {
-      coral: "Тёплый, как вечерний свет.",
-      amber: "Цвет золотого часа.",
-      peach: "Мягкий — и для подарка тоже.",
-      terracotta: "Земля и закат.",
-      fuchsia: "Вечерний базар, один цветок.",
-      rose: "Мягкий розовый, открытое лицо.",
-      pomegranate: "Глубокий красный. Название лежит светлым.",
-      sky: "Светло-синий, утренний свет.",
-      azure: "Чистая лазурь.",
-      sea: "Глубокий цвет моря.",
-      cobalt: "Насыщенный синий.",
-      navy: "Ночной синий. Название светлое.",
-      forest: "Густой лес.",
-      emerald: "Глубокий зелёный.",
-      sand: "Тёплый песок.",
-      gold: "Чуть дальше золотого часа.",
-      lilac: "Бледная сирень.",
-      plum: "Цвет тёмного плода.",
-      cream: "Спокойный, почти бумага.",
-      night: "Самая тёмная обложка. Название светится.",
-    },
   },
   proof: {
     eyebrow: "Коротко",

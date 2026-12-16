@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     paragraphs: {
       az: [
-        "Dumpchik albomuna adətən 20-dən 60-a qədər şəkil düşür. Bu, bir səfərin axınıdır: gediş, bir neçə gün, qayıdış.",
+        "Dumpchik albomuna adətən 20-dən 60-a qədər şəkil düşür. Bu, bir səyahətin axınıdır: gediş, bir neçə gün, qayıdış.",
         "Eyni kadrın üç variantı varsa, birini saxla. Üz-üzə duran, küçəni, süfrəni və bir axşamı seç. Albom telefon lentinin surəti olmasın.",
         "Sifarişdə təxmini say kifayətdir. Dəqiq siyahını şəkilləri göndərəndə birlikdə yığırıq.",
       ],

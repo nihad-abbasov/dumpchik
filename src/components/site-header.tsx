@@ -164,7 +164,6 @@ export function SiteHeader() {
   const links = [
     { href: "/album", label: nav.album },
     { href: "/gallery", label: nav.gallery },
-    { href: "/products", label: nav.products },
     { href: "/contact", label: nav.contact },
     { href: "/order", label: nav.order },
   ];

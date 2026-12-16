@@ -1,34 +1,30 @@
 /**
- * Temporary sample covers, parsed from the Vibebook gallery.
- * Replace `src` with Dumpchik photographs when they exist.
+ * Cover images live in `public/cities` and are served from the site root.
+ * A path like `/cities/amsterdam.jpeg` matches `public/cities/amsterdam.jpeg`.
  */
 export const GALLERY_ALBUMS = [
-  { id: "amsterdam", place: "Amsterdam", year: "2024", src: "https://vibebook.faridasadli.com/covers/amsterdam.svg" },
-  { id: "berlin", place: "Berlin", year: "2024", src: "https://vibebook.faridasadli.com/covers/berlin.svg" },
-  { id: "brazil", place: "Brazil", year: "2024", src: "https://vibebook.faridasadli.com/covers/brazil.svg" },
-  { id: "china", place: "China", year: "2024", src: "https://vibebook.faridasadli.com/covers/china.svg" },
-  { id: "dagestan", place: "Dagestan", year: "2024", src: "https://vibebook.faridasadli.com/covers/dagestan.svg" },
-  { id: "dominican", place: "Dominican", year: "2024", src: "https://vibebook.faridasadli.com/covers/dominican.svg" },
-  { id: "dubai", place: "Dubai", year: "2024", src: "https://vibebook.faridasadli.com/covers/dubai.svg" },
-  { id: "egypt", place: "Egypt", year: "2024", src: "https://vibebook.faridasadli.com/covers/egypt.svg" },
-  { id: "europe", place: "Europe", year: "2024", src: "https://vibebook.faridasadli.com/covers/europe.svg" },
-  { id: "georgia", place: "Georgia", year: "2024", src: "https://vibebook.faridasadli.com/covers/georgia.svg" },
-  { id: "ibiza", place: "Ibiza", year: "2024", src: "https://vibebook.faridasadli.com/covers/ibiza.svg" },
-  { id: "istanbul", place: "Istanbul", year: "2024", src: "https://vibebook.faridasadli.com/covers/istanbul.svg" },
-  { id: "italy", place: "Italy", year: "2024", src: "https://vibebook.faridasadli.com/covers/italy.svg" },
-  { id: "japan", place: "Japan", year: "2024", src: "https://vibebook.faridasadli.com/covers/japan.svg" },
-  { id: "kazakhstan", place: "Kazakhstan", year: "2024", src: "https://vibebook.faridasadli.com/covers/kazakhstan.svg" },
-  { id: "london", place: "London", year: "2024", src: "https://vibebook.faridasadli.com/covers/london.svg" },
-  { id: "maldives", place: "Maldives", year: "2025", src: "https://vibebook.faridasadli.com/covers/maldives.svg" },
-  { id: "mexico", place: "Mexico", year: "2024", src: "https://vibebook.faridasadli.com/covers/mexico.svg" },
-  { id: "minsk", place: "Minsk", year: "2024", src: "https://vibebook.faridasadli.com/covers/minsk.svg" },
-  { id: "moscow", place: "Moscow", year: "2024", src: "https://vibebook.faridasadli.com/covers/moscow.svg" },
-  { id: "portugal", place: "Portugal", year: "2024", src: "https://vibebook.faridasadli.com/covers/portugal.svg" },
-  { id: "prague", place: "Prague", year: "2024", src: "https://vibebook.faridasadli.com/covers/prague.svg" },
-  { id: "rome", place: "Rome", year: "2024", src: "https://vibebook.faridasadli.com/covers/rome.svg" },
-  { id: "saint-petersburg", place: "Saint Petersburg", year: "2024", src: "https://vibebook.faridasadli.com/covers/saint-petersburg.svg" },
-  { id: "singapore", place: "Singapore", year: "2024", src: "https://vibebook.faridasadli.com/covers/singapore.svg" },
-  { id: "south-africa", place: "South Africa", year: "2024", src: "https://vibebook.faridasadli.com/covers/south-africa.svg" },
+  { id: "amsterdam", place: "Amsterdam", year: "2024", src: "/cities/amsterdam.jpeg" },
+  { id: "berlin", place: "Berlin", year: "2024", src: "/cities/berlin.jpeg" },
+  { id: "brazil", place: "Brazil", year: "2024", src: "/cities/brazil.jpeg" },
+  { id: "china", place: "China", year: "2024", src: "/cities/china.jpeg" },
+  { id: "dubai", place: "Dubai", year: "2024", src: "/cities/dubai.jpeg" },
+  { id: "egypt", place: "Egypt", year: "2024", src: "/cities/egypt.jpeg" },
+  { id: "europe", place: "Europe", year: "2024", src: "/cities/europe.jpeg" },
+  { id: "georgia", place: "Georgia", year: "2024", src: "/cities/georgia.jpeg" },
+  { id: "ibiza", place: "Ibiza", year: "2024", src: "/cities/ibiza.jpeg" },
+  { id: "istanbul", place: "Istanbul", year: "2024", src: "/cities/istanbul.jpeg" },
+  { id: "london", place: "London", year: "2024", src: "/cities/london.jpeg" },
+  { id: "rome", place: "Rome", year: "2024", src: "/cities/rome.jpeg" },
+  { id: "paris", place: "Paris", year: "2024", src: "/cities/paris.jpeg" },
+  { id: "prague", place: "Prague", year: "2024", src: "/cities/prague.jpeg" },
+  { id: "lisbon", place: "Lisbon", year: "2024", src: "/cities/lisbon.jpeg" },
+  { id: "porto", place: "Porto", year: "2024", src: "/cities/porto.jpeg" },
+  { id: "barcelona", place: "Barcelona", year: "2024", src: "/cities/barcelona.jpeg" },
+  { id: "madrid", place: "Madrid", year: "2024", src: "/cities/madrid.jpeg" },
+  { id: "malaga", place: "Malaga", year: "2024", src: "/cities/malaga.jpeg" },
+  { id: "budapest", place: "Budapest", year: "2024", src: "/cities/budapest.jpeg" },
+  { id: "vienna", place: "Vienna", year: "2024", src: "/cities/vienna.jpeg" },
+  { id: "valencia", place: "Valencia", year: "2024", src: "/cities/valencia.jpeg" },
 ] as const;
 
 export function galleryAlbumById(id: string | null) {

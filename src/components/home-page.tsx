@@ -221,7 +221,7 @@ function Styles() {
             <Link href="/album" className="text-coral-deep">
               {styles.full}
             </Link>
-            <Link href="/products" className="text-coral-deep">
+            <Link href="/order" className="text-coral-deep">
               {styles.catalog}
             </Link>
           </p>
